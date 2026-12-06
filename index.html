@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F0F0F3">
+  <meta name="description" content="Одна спокойная минута рядом с Анной. Мобильный прототип 1Min.">
+  <title>1Min — минута рядом</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="minute" id="minute" aria-label="Минута рядом с Анной">
+    <div class="scene" aria-hidden="true"><img class="scene-image" src="assets/anna.jpg" alt="" fetchpriority="high"><div class="scene-shade"></div></div>
+    <header class="top">
+      <div class="brand-row"><a class="brand" href="./" aria-label="1Min — начать заново">1Min<span class="brand-dot"></span></a><span class="top-note">Маленькая пауза для себя</span><button class="icon-button close" id="close" aria-label="Закончить на сегодня"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div>
+      <div class="segments" aria-label="Три минутки"><div class="segment"><span></span></div><div class="segment"><span></span></div><div class="segment"><span></span></div></div>
+      <nav class="steps" aria-label="Минутки">
+        <button class="step active" data-step="0" aria-current="step"><span class="step-mark"><svg viewBox="0 0 20 20"><path d="M7 5v10l8-5z"/></svg></span><span class="step-name">Разбудим спину</span><span class="step-duration">1 мин</span></button>
+        <button class="step" data-step="1"><span class="step-mark">02</span><span class="step-name">Спокойное дыхание</span><span class="step-duration">1 мин</span></button>
+        <button class="step" data-step="2"><span class="step-mark">03</span><span class="step-name">Мягко встряхнём плечи</span><span class="step-duration">1 мин</span></button>
+      </nav>
+    </header>
+    <div class="demo-label">Демо · видеозаглушка</div>
+    <section class="bottom" aria-label="Управление минуткой">
+      <div class="caption" aria-live="polite" aria-atomic="true"><span id="caption">Устройся поудобнее.<br>Начнём с маленького движения.</span></div>
+      <div class="partner-row">
+        <div class="partner">
+          <div class="avatar-ring speaking" id="avatar-ring" role="progressbar" aria-label="Прогресс текущей минуты" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" aria-valuetext="Начало минуты">
+            <div class="pulse"></div><span class="avatar"><img src="assets/anna.jpg" alt="Анна"></span>
+            <svg class="ring" viewBox="0 0 84 84" aria-hidden="true"><circle class="ring-track" cx="42" cy="42" r="38"/><circle class="ring-progress" id="ring-progress" cx="42" cy="42" r="38"/></svg>
+          </div>
+          <div class="partner-info"><span class="partner-name">Анна <span class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><span id="partner-status">Рядом с тобой</span></div>
+        </div>
+        <button class="pause-button" id="pause" aria-label="Приостановить минуту" aria-pressed="false"><svg id="pause-icon" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+      </div>
+      <div class="controls">
+        <p class="together"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="6" r="2.5"/><path d="M2 16v-2a5 5 0 0 1 10 0v2M13 4a2.5 2.5 0 0 1 0 5M14 11a4 4 0 0 1 4 4v1"/></svg>Сейчас с тобой <strong>1 240</strong> человек</p>
+        <div class="actions"><button class="button primary" id="next">Следующая минутка</button><button class="button secondary" id="easier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5C9 4 4 8 5 14c.5 3 4 5 7 3 4-2 4-7 7-12ZM5 20c0-6 4-9 8-11"/></svg><span>Легче</span></button></div>
+        <p class="permission" id="permission">В своём темпе. Как получается.</p>
+      </div>
+    </section>
+    <div class="overlay" id="overlay" hidden>
+      <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-describedby="sheet-copy" tabindex="-1" id="sheet">
+        <div class="sheet-symbol" id="sheet-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 25c6 7 16 7 22-1M15 17h.1M33 17h.1"/></svg></div>
+        <span class="sheet-eyebrow" id="sheet-eyebrow">Минута закончилась</span>
+        <h1 id="sheet-title">Как тебе сейчас?</h1>
+        <p id="sheet-copy">Можно продолжить, а можно просто<br>побыть в этом ощущении.</p>
+        <div class="sheet-actions" id="sheet-actions"></div>
+      </section>
+    </div>
+    <div class="sr-only" role="status" id="announcement"></div>
+  </main>
+</body>
+</html>
