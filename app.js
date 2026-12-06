@@ -2,28 +2,64 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const steps = [
-    { name: 'Разбудим спину', cues: ['Устройся поудобнее.\nНачнём с маленького движения.', 'Если удобно, мягко потянись.\nСовсем без усилия.', 'Дыши спокойно.\nДвигайся совсем немного.', 'Ещё чуть-чуть.\nПусть плечи отдохнут.'], easy: ['Можно остаться на стуле.\nПросто отпусти плечи.', 'Чуть опусти подбородок.\nБез усилия.', 'Дыши как обычно.\nБольших движений не нужно.', 'Побудь так ещё немного.\nЯ рядом.'] },
-    { name: 'Спокойное дыхание', cues: ['Устройся удобно.\nПочувствуй опору под ногами.', 'Спокойный вдох.\nМягкий, неспешный выдох.', 'Можно прикрыть глаза.\nПусть дыхание идёт своим чередом.', 'Ничего не нужно менять.\nПросто побудь здесь.'], easy: ['Просто сиди, как удобно.\nДыхание можно не менять.', 'Почувствуй опору.\nВсё в своём темпе.', 'Обычный вдох.\nОбычный выдох.', 'Этого достаточно.\nЯ рядом.'] },
-    { name: 'Мягко встряхнём плечи', cues: ['Руки свободно.\nУстроимся поудобнее.', 'Чуть подними плечи.\nИ мягко отпусти.', 'Можно слегка пошевелить кистями.\nСовсем без усилия.', 'Почувствуй, как тебе сейчас.\nИ отпусти плечи.'], easy: ['Можно остаться без движения.\nПросто почувствуй плечи.', 'Чуть отпусти плечи вниз.\nНастолько, насколько удобно.', 'Пусть руки отдыхают.\nМожно ничего не делать.', 'Спокойный вдох.\nЯ рядом.'] }
+    {
+      name: 'Разбудим спину',
+      clip: 'anna-back',
+      cues: ['Ладони на бёдрах.\nМягко округли спину.', 'Чуть опусти подбородок.\nПотом вернись в исходное положение.', 'Повтори в своём темпе.\nДыши спокойно.', 'Вернись в удобное положение.\nДай плечам отдохнуть.'],
+      easy: ['Чуть опусти подбородок.\nДостаточно маленького движения.', 'Слегка округли спину.\nНасколько удобно.', 'Вернись в удобное положение.\nДыши как обычно.', 'Побудь так ещё немного.\nЯ рядом.']
+    },
+    {
+      name: 'Спокойное дыхание',
+      clip: 'anna-breath',
+      cues: ['Устройся удобно.\nСпокойный вдох и мягкий выдох.', 'Почувствуй, как грудь\nслегка поднимается и опускается.', 'Можно прикрыть глаза.\nПусть дыхание идёт своим чередом.', 'Ничего не нужно менять.\nПросто побудь здесь.'],
+      easy: ['Просто сиди, как удобно.\nДыхание можно не менять.', 'Почувствуй опору.\nВсё в своём темпе.', 'Обычный вдох.\nОбычный выдох.', 'Этого достаточно.\nЯ рядом.']
+    },
+    {
+      name: 'Мягко встряхнём плечи',
+      clip: 'anna-shoulders',
+      cues: ['Руки расслаблены.\nЧуть встряхни плечами.', 'Слегка приподними плечи\nи дай им опуститься.', 'Можно встряхнуть ещё раз.\nСовсем без усилия.', 'Отпусти плечи.\nПочувствуй, как тебе сейчас.'],
+      easy: ['Попробуй едва заметно\nпошевелить плечами.', 'Чуть отпусти плечи вниз.\nНастолько, насколько удобно.', 'Пусть руки отдыхают.\nМожно ничего не делать.', 'Спокойный вдох.\nЯ рядом.']
+    }
   ];
   const state = { index: 0, elapsed: 0, paused: false, easy: false, modal: false, ended: false, completed: new Set(), last: performance.now(), cue: -1, lastSecond: -1 };
   let previousFocus = null;
   const video = $('partner-video');
-  const media = { pending: false, blocked: false, waiting: video.readyState < 2, failed: false };
+  const media = { revision: 0, pending: false, blocked: false, waiting: video.readyState < 2, failed: false };
   video.muted = true;
   video.defaultMuted = true;
+  function minuteIsRunning() {
+    return !state.paused && !state.modal && !state.ended && !document.hidden;
+  }
+  function loadClip(index) {
+    const { clip } = steps[index];
+    media.revision += 1;
+    media.pending = false;
+    media.blocked = false;
+    media.waiting = true;
+    media.failed = false;
+    video.pause();
+    video.poster = `assets/${clip}.jpg`;
+    video.src = `assets/${clip}.mp4`;
+  }
   function syncVideo() {
-    const running = !state.paused && !state.modal && !state.ended && !document.hidden;
-    if (!running) { if (!video.paused) video.pause(); }
+    if (!minuteIsRunning()) { if (!video.paused) video.pause(); }
     else if (video.paused && !media.pending && !media.blocked && !media.failed) {
+      const revision = media.revision;
       media.pending = true;
       const attempt = video.play();
       if (attempt) attempt.then(() => {
+        if (revision !== media.revision) return;
         media.blocked = false;
-        if (state.paused || state.modal || state.ended || document.hidden) video.pause();
-      }).catch(() => {
-        if (!state.paused && !state.modal && !state.ended && !document.hidden && !media.failed) media.blocked = true;
-      }).finally(() => { media.pending = false; updateVideoStatus(); });
+        if (!minuteIsRunning()) video.pause();
+      }).catch((error) => {
+        if (revision === media.revision && minuteIsRunning() && !media.failed && error.name !== 'AbortError') {
+          media.blocked = true;
+        }
+      }).finally(() => {
+        if (revision !== media.revision) return;
+        media.pending = false;
+        syncVideo();
+      });
       else media.pending = false;
     }
     updateVideoStatus();
@@ -37,10 +73,10 @@
   video.addEventListener('waiting', () => { media.waiting = true; updateVideoStatus(); });
   video.addEventListener('canplay', () => { media.waiting = false; updateVideoStatus(); });
   video.addEventListener('error', () => { media.failed = true; media.pending = false; updateVideoStatus(); });
-  video.querySelector('source').addEventListener('error', () => { media.failed = true; media.pending = false; updateVideoStatus(); });
   $('video-start').addEventListener('click', () => {
-    if (media.failed) { media.failed = false; media.waiting = true; video.load(); }
-    media.blocked = false; media.pending = false; syncVideo();
+    if (media.failed) loadClip(state.index);
+    media.blocked = false;
+    syncVideo();
   });
   function announce(text) { $('announcement').textContent = text; }
   function setCaption(text) { $('caption').replaceChildren(...text.split('\n').flatMap((line, i) => i ? [document.createElement('br'), document.createTextNode(line)] : [document.createTextNode(line)])); }
@@ -76,8 +112,19 @@
     syncVideo();
   }
   function start(index, easy = false) {
-    hideModal(); media.blocked = false; state.completed.delete(index); state.index = index; state.elapsed = 0; state.paused = false; state.easy = easy; state.ended = false; state.cue = -1; state.last = performance.now(); state.lastSecond = -1;
-    render(); announce(`${steps[index].name}. Минута началась${easy ? ', мягкий вариант' : ''}.`);
+    hideModal();
+    state.completed.delete(index);
+    state.index = index;
+    state.elapsed = 0;
+    state.paused = false;
+    state.easy = easy;
+    state.ended = false;
+    state.cue = -1;
+    state.last = performance.now();
+    state.lastSecond = -1;
+    loadClip(index);
+    render();
+    announce(`${steps[index].name}. Минута началась${easy ? ', мягкий вариант' : ''}.`);
   }
   function easier() { media.blocked = false; state.easy = true; state.cue = -1; state.paused = false; state.last = performance.now(); render(); announce('Мягкий вариант. Время продолжается.'); }
   function showModal(kind) {
@@ -115,7 +162,7 @@
   let lastRender = 0;
   function frame(now) {
     const delta = Math.max(0, Math.min(1000, now - state.last)); state.last = now;
-    if (!state.paused && !state.modal && !state.ended && !document.hidden && !video.paused && video.readyState >= 2 && !video.seeking && !media.waiting) { state.elapsed = Math.min(60000, state.elapsed + delta); if (state.elapsed >= 60000) finish(); else if (now - lastRender >= 200) { render(); lastRender = now; } }
+    if (minuteIsRunning() && !video.paused && video.readyState >= 2 && !video.seeking && !media.waiting) { state.elapsed = Math.min(60000, state.elapsed + delta); if (state.elapsed >= 60000) finish(); else if (now - lastRender >= 200) { render(); lastRender = now; } }
     requestAnimationFrame(frame);
   }
   render(); requestAnimationFrame(frame);

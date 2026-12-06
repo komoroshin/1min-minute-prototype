@@ -1,12 +1,9 @@
-# Demo video
+# Видео для прототипа 1Min
 
-Source: Ivan S, “Woman Stretching On a Sofa”, Pexels, video 7393764.
-https://www.pexels.com/video/woman-stretching-on-a-sofa-7393764/
+Три 12-секундных ролика показывают разные движения одного персонажа. Для каждого свой постер и бесшовная петля без звука. H.264, 648 × 1152, 25 кадров в секунду.
 
-License: https://www.pexels.com/license/
-Downloaded December 6, 2026. Used as a stock video placeholder in this prototype, without suggesting the actor endorses the app. “Анна” is a fictional demo label.
+- `anna-back.mp4` показывает округление спины сбоку. Анна сидит, ладони лежат на бёдрах, подбородок чуть опускается, корпус возвращается в исходное положение.
+- `anna-breath.mp4` показывает плавный подъём и опускание грудной клетки.
+- `anna-shoulders.mp4` показывает короткие движения плечами с расслабленными руками.
 
-The 11.44-second source is resized to 720×1280 H.264 / yuv420p, played forward then backward to create a gentle 22.88-second loop. The MP4 has no audio and uses faststart. The poster and avatar are frames from the same clip. The demo timer independently lasts 60 foreground seconds and pauses with the video.
-
-Prepared locally with FFmpeg (already installed), without paid video generation or cloud rendering. The ffmpeg-skill repository informed the tool choice; it was not installed or executed.
-https://github.com/kajisho5/ffmpeg-skill
+Ролики сделаны покадровой анимацией двух изображений Анны, созданных встроенным imagegen. Исходный портрет показывает Анну у окна в светло-голубой рубашке. Для первого ролика создан боковой ракурс той же сцены и персонажа с опорой на исходный портрет. Движение рассчитано по контрольным точкам тела. MP4 закодированы локально через FFmpeg.

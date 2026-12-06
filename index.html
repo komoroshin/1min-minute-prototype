@@ -8,11 +8,11 @@
   <title>1Min — минута рядом</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=video2">
-  <script src="app.js?v=video2" defer></script>
+  <script src="app.js?v=practices3" defer></script>
 </head>
 <body>
   <main class="minute" id="minute" aria-label="Минута рядом с Анной">
-    <div class="scene" aria-hidden="true"><video id="partner-video" class="scene-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/anna-video-poster.jpg" disablepictureinpicture><source src="assets/anna-demo.mp4" type="video/mp4"></video><div class="scene-shade"></div></div>
+    <div class="scene" aria-hidden="true"><video id="partner-video" class="scene-video" src="assets/anna-back.mp4" muted loop playsinline webkit-playsinline preload="auto" poster="assets/anna-back.jpg" disablepictureinpicture></video><div class="scene-shade"></div></div>
     <header class="top">
       <div class="brand-row"><a class="brand" href="./" aria-label="1Min — начать заново">1Min<span class="brand-dot"></span></a><span class="top-note">Маленькая пауза для себя</span><button class="icon-button close" id="close" aria-label="Закончить на сегодня"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div>
       <div class="segments" aria-label="Три минутки"><div class="segment"><span></span></div><div class="segment"><span></span></div><div class="segment"><span></span></div></div>
@@ -25,11 +25,11 @@
     <div class="demo-label" id="video-status">Демо · загружаем видео</div>
     <button class="video-start" id="video-start" hidden>Включить видео</button>
     <section class="bottom" aria-label="Управление минуткой">
-      <div class="caption" aria-live="polite" aria-atomic="true"><span id="caption">Устройся поудобнее.<br>Начнём с маленького движения.</span></div>
+      <div class="caption" aria-live="polite" aria-atomic="true"><span id="caption">Ладони на бёдрах.<br>Мягко округли спину.</span></div>
       <div class="partner-row">
         <div class="partner">
           <div class="avatar-ring speaking" id="avatar-ring" role="progressbar" aria-label="Прогресс текущей минуты" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" aria-valuetext="Начало минуты">
-            <div class="pulse"></div><span class="avatar"><img src="assets/anna-video-avatar.jpg" alt="Анна — персонаж демо"></span>
+            <div class="pulse"></div><span class="avatar"><img src="assets/anna-portrait.jpg" alt="Анна — персонаж демо"></span>
             <svg class="ring" viewBox="0 0 84 84" aria-hidden="true"><circle class="ring-track" cx="42" cy="42" r="38"/><circle class="ring-progress" id="ring-progress" cx="42" cy="42" r="38"/></svg>
           </div>
           <div class="partner-info"><span class="partner-name">Анна <span class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><span id="partner-status">Рядом с тобой</span></div>
